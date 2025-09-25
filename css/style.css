@@ -1,0 +1,113 @@
+.btn-primary {
+    background-color: #7A1ED1;
+    /* fondo violeta oscuro al pasar el mouse */
+    border-color: #7A1ED1;
+    /* borde violeta */
+    color: white;
+    /* asegura que el texto siga blanco */
+    transition: all 0.3s;
+    /* animación suave */
+}
+
+.btn-primary:hover {
+    background-color: white;
+    /* fondo violeta oscuro al pasar el mouse */
+    border-color: white;
+    /* borde violeta */
+    color: #7A1ED1;
+    /* asegura que el texto siga blanco */
+    transition: all 0.3s;
+    font-weight: bolder;
+    /* animación suave */
+}
+
+input.form-control {
+    transition: all 0.3s;
+    /* animación suave de todos los cambios */
+}
+
+input.form-control:hover {
+    transform: scale(1.05);
+    /* agranda un 5% al pasar el mouse */
+    z-index: 1;
+    /* asegura que sobresalga si hay solapamiento */
+}
+
+.form-frame {
+    border: 2px solid #8A2BE2;
+    /* Define un borde de 2 píxeles de grosor y color violeta alrededor del contenedor */
+    border-radius: 10px;
+    /* Redondea las esquinas del contenedor con un radio de 10 píxeles */
+    padding: 20px;
+    /* Agrega un espacio interno de 20 píxeles entre el contenido y el borde del contenedor */
+    background-color: rgba(255, 255, 255, 0.05);
+    /* Establece un fondo blanco muy transparente, apenas visible */
+    transition: all 0.3s;
+    /* Aplica una transición suave de 0.3 segundos a todas las propiedades que cambien (como box-shadow) */
+}
+
+.form-frame:hover {
+    box-shadow: 0 0 15px #8A2BE2;
+    /* Al pasar el ratón sobre el contenedor, se aplica una sombra de 15 píxeles de difuminado con color violeta, creando un efecto de resplandor */
+}
+
+/* color por defecto */
+
+.error ul {
+    padding: 0 15px;
+}
+
+.error ul li {
+    margin-bottom: 10px;
+    color: crimson;
+
+}
+
+.upperbar {
+    background-color: #8A2BE2 !important;
+    color: white !important;
+}
+
+h1 {
+
+    color: #8A2BE2;
+}
+
+.navbar,
+.navbar .dropdown-menu {
+    background-color: #8A2BE2;
+}
+
+.navbar .nav-link,
+.navbar .navbar-brand,
+.navbar .dropdown-menu .dropdown-item {
+    color: white !important;
+    /* Tu color morado personalizado */
+}
+
+.dropdown-item:hover {
+    background-color: #6A1BBE;
+    color: white;
+}
+
+.foto {
+    width: 150px;
+    /* tamaño */
+    height: 150px;
+    /* mismo valor que width para que sea círculo */
+    border-radius: 50%;
+    /* hace la forma circular */
+    object-fit: cover;
+    /* recorta la imagen para que no se deforme */
+    border: 3px solid #8A2BE2;
+    /* opcional: borde violeta */
+}
+
+h1:hover {
+
+    font-size: 3rem;
+    /* aumenta tamaño al pasar el ratón */
+    transition: font-size 0.3s ease;
+    /* animación suave */
+
+}

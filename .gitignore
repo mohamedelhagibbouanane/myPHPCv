@@ -1,0 +1,18 @@
+# Ignorar configuraciones sensibles
+/config/secret.php
+
+# Ignorar dependencias de Composer
+/vendor/
+
+# Ignorar logs y cachés
+*.log
+*.cache
+
+# Ignorar configuraciones locales
+*.env
+.idea/
+.vscode/
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
