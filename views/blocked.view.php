@@ -1,57 +1,67 @@
 <!DOCTYPE html>
-<!-- Declaration of the document type. It tells the browser this is an HTML5 document. -->
+<!-- Declaración del tipo de documento: HTML5 -->
+
 <html lang="es">
-<!-- The root element of the HTML document with Spanish as the primary language. -->
+<!-- Elemento raíz del HTML, con el idioma principal configurado en español -->
 
 <head>
     <meta charset="UTF-8">
-    <!-- Character encoding set to UTF-8 to support all types of characters. -->
+    <!-- Codificación de caracteres UTF-8, permite acentos y caracteres especiales -->
 
     <meta name="author" content="Mohamed El Hagib Bouanane">
-    <!-- Specifies the author of the web page. -->
+    <!-- Autor del documento -->
 
     <meta name="description" content="My PHP CV">
-    <!-- Provides a brief description of the webpage, used by search engines. -->
+    <!-- Breve descripción de la página, útil para SEO -->
 
     <meta name="keywords" content="PHP,HTML,JavaScript,Bootstrap,CSS">
-    <!-- Keywords for search engines to help categorize the content. -->
+    <!-- Palabras clave para motores de búsqueda -->
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Ensures the page is responsive and scales correctly on mobile devices. -->
+    <!-- Hace que la página sea responsive: se adapta a móviles y tablets -->
 
     <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <!-- Loads the Bootstrap Icons library for using icons inside the page. -->
+    <!-- Librería de iconos vectoriales de Bootstrap, se usan con clases tipo 'bi bi-icono' -->
 
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Loads the Bootstrap framework for styling and responsive layout. -->
+    <!-- Framework CSS de Bootstrap para estilos y grid responsive -->
 
     <!-- Custom CSS -->
     <link rel="stylesheet" href="./css/style.css">
-    <!-- Loads the custom stylesheet to apply personalized styles. -->
+    <!-- Estilos personalizados del proyecto -->
 
     <title>Sign Up Screen</title>
-    <!-- Title of the page shown in the browser tab. -->
+    <!-- Título que aparece en la pestaña del navegador -->
 
     <link rel="icon" type="image/x-icon" href="./images/favicon.png">
-    <!-- Sets the favicon for the browser tab. -->
+    <!-- Favicon que aparece en la pestaña del navegador -->
 </head>
 
-<body class=" container bg-dark text-danger ">
-    <!-- Body of the document starts here. 'bg-dark' applies a dark background using Bootstrap. -->
+<body class="container bg-dark text-danger">
+    <!-- Inicio del body -->
+    <!-- 'container': limita el ancho del contenido y centra la página -->
+    <!-- 'bg-dark': fondo oscuro -->
+    <!-- 'text-danger': texto en color rojo por defecto -->
 
+    <div class="d-flex justify-content-center align-items-center min-vh-100 flex-column">
+        <!-- Contenedor centrado tanto vertical como horizontalmente -->
+        <!-- 'd-flex': activa Flexbox -->
+        <!-- 'justify-content-center': centra horizontalmente -->
+        <!-- 'align-items-center': centra verticalmente -->
+        <!-- 'min-vh-100': altura mínima igual al 100% de la ventana -->
+        <!-- 'flex-column': organiza los elementos en columna -->
 
+        <h1 class="text-danger">Ha violado la regla de esta comunidad</h1>
+        <!-- Mensaje principal en rojo -->
 
-<div class="d-flex justify-content-center align-items-center min-vh-100 flex-column">
-    <h1>You have violated the rules of this community</h1>
-    <p>Your access has been temporarily denied.</p>
-</div>
-    
-        
+        <p>Su cuenta ha sido temporalmente bloqueada</p>
+        <!-- Mensaje secundario de advertencia -->
+    </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    <!-- Bootstrap JavaScript bundle for interactive components like dropdowns and navbar toggler. -->
+    <!-- Bootstrap JS con Popper incluido: necesario para dropdowns, tooltips, modales y otros componentes interactivos -->
 
 </body>
 

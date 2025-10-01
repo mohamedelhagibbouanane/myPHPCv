@@ -1,13 +1,17 @@
 <?php
-// Include your reusable functions
+// -------------------------------------------------------
+// LOGOUT SCRIPT
+// -------------------------------------------------------
+
+// Incluir funciones reutilizables
 require("./library/reusedFunctions.php");
 
-// Destroy the current session to log the user out
+// Destruir la sesión actual para cerrar la sesión del usuario
 destroySession();
 
-// Redirect the user to the login page
+// Redirigir al usuario a la página de inicio de sesión
 header("Location: index.php");
 
-// Stop further script execution
+// Detener la ejecución del script
 exit;
 ?>

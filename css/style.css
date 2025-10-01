@@ -111,3 +111,18 @@ h1:hover {
     /* animación suave */
 
 }
+form.form-frame2 {
+    max-width: 900px; /* ajusta a tu gusto */
+    margin: 50px auto; /* centrado y separación superior/inferior */
+    padding: 20px;
+}
+/* Cambiar color de filas normales */
+    .miniatura {
+      width: 200px;           /* ancho fijo de las miniaturas */
+      height: 150px;          /* altura fija para uniformidad */
+      object-fit: cover;      /* recorta proporcionalmente */
+      border-radius: 10px;
+      margin: 8px;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }

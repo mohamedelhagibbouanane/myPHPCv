@@ -43,18 +43,18 @@
         <!-- container: Bootstrap class to center content and set horizontal padding -->
         <!-- form-frame: custom class for borders, shadows, and padding -->
         <!-- mt-5: adds large top margin to separate the form from the top edge -->
-
+ <a href="intro.php#home"><i class="bi bi-house-door-fill fs-2"></i></a>
         <div class="d-flex justify-content-center flex-column justify-items-center">
             <!-- d-flex: enables flexbox layout -->
             <!-- justify-content-center: centers children horizontally -->
-            <h1 class="text-center mt-5 color">Welcome Back!</h1>
+            <h1 class="text-center mt-5 color">Bienvenido</h1>
             <!-- text-center: centers the text -->
             <!-- mt-5: adds top margin -->
-            <h5 class="text-center text-light">Sign In to unlock the content </h5>
+            <h5 class="text-center text-light">Inicie sesion y desbloquea el contenido Premium</h5>
             <!-- text-light: makes text color light for dark background -->
         </div>
         <!-- CENTERED TITLE -->
-
+       
         <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" class="my-5 text-light" method="POST">
             <!-- action: submits form to current PHP file safely -->
             <!-- my-5: adds vertical margins -->
@@ -75,7 +75,7 @@
                         </span>
                         <!-- input-group-text: container for the icon -->
                         <!-- bi bi-person: person icon from Bootstrap Icons -->
-                        <input type="text" id="user" class="form-control" placeholder="Enter user name" name="user">
+                        <input type="text" id="user" class="form-control" placeholder="Nombre de usuario" name="user">
                         <!-- form-control: Bootstrap input styling -->
                         <!-- placeholder: placeholder text inside input -->
                     </div>
@@ -89,7 +89,7 @@
                         <span class="input-group-text">
                             <i class="bi bi-lock"></i>
                         </span>
-                        <input type="password" id="password" name="password" class="form-control" placeholder="Enter Password">
+                        <input type="password" id="password" name="password" class="form-control" placeholder="Contraseña">
                         <!-- Password field with lock icon -->
                     </div>
                 </div>
@@ -98,7 +98,7 @@
             <!-- SUBMIT BUTTON -->
             <div class="row justify-content-center mt-2">
                 <div class="col-10 col-sm-8 col-md-6 col-lg-4">
-                    <button class="btn btn-primary w-100" type="submit">Confirm</button>
+                    <button class="btn btn-primary w-100" type="submit">Confirmar</button>
                     <!-- btn: Bootstrap button -->
                     <!-- btn-primary: Bootstrap primary blue button -->
                     <!-- w-100: makes button take full width of column -->
@@ -119,8 +119,8 @@
 
         <!-- SIGN UP LINK -->
         <div class="text-light d-flex flex-column justify-content-center align-items-center">
-            <span>Do not have an account yet?</span>
-            <a href="./signUp.php">Sign Up Now</a>
+            <span>¿Aún no tienes cuenta?</span>
+            <a href="./signUp.php">Registrate</a>
         </div>
 
     </div>

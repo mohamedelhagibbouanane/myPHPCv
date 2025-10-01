@@ -1,71 +1,75 @@
 <?php
-session_start();
-require("./library/reusedFunctions.php");
+session_start(); // Inicia la sesión para poder usar variables de sesión y proteger formularios
 
-// Load necessary PHPMailer classes
+require("./library/reusedFunctions.php"); // Incluye funciones reutilizables, como cleanInputs y noBackProtection
+
+// Cargar clases necesarias de PHPMailer
 use PHPMailer\PHPMailer\PHPMailer;
 use PHPMailer\PHPMailer\Exception;
 
+// Archivos de PHPMailer necesarios para enviar correos
 require 'PHPMailer/src/Exception.php';
 require 'PHPMailer/src/PHPMailer.php';
 require 'PHPMailer/src/SMTP.php';
 
-noBackProtection();
-// Initialize variables
-$error = '';
-$sent = false;
-$sent_message = 'Email sent successfully!';
+noBackProtection(); // Función para evitar que el usuario use el botón atrás para volver a esta página después de enviar el formulario
 
+// Inicializar variables
+$error = ''; // Variable para almacenar errores durante el envío del correo
+$sent = false; // Booleano que indica si el correo se envió correctamente
+$sent_message = 'Email sent successfully!'; // Mensaje de éxito que se mostrará si el correo se envía
 
-// Check if the form has been submitted
+// Verifica si el formulario ha sido enviado
 if (isset($_POST["submit"])) {
-    // Collect and sanitize form data
-    $name    = cleanInputs($_POST['fullname'], 'user'); // Clean full name input
-    $email   = cleanInputs($_POST['email'], 'email');  // Clean email input
-    $title   = cleanInputs($_POST['title'], 'text');   // Clean title input
-    $message = cleanInputs($_POST['message'], 'text'); // Clean message input
+    // Recoger y sanitizar los datos del formulario usando la función cleanInputs
+    $name    = cleanInputs($_POST['fullname'], 'user'); // Limpia el nombre completo del usuario
+    $email   = cleanInputs($_POST['email'], 'email');  // Limpia el correo electrónico
+    $title   = cleanInputs($_POST['title'], 'text');   // Limpia el título del mensaje
+    $message = cleanInputs($_POST['message'], 'text'); // Limpia el contenido del mensaje
 
-    // Create PHPMailer instance
+    // Crear instancia de PHPMailer
     $mail = new PHPMailer(true);
+
+    // Cargar configuración secreta desde archivo externo (credenciales de correo)
     $config = require("./config/secret.php");
 
     try {
-        // SMTP configuration (using Gmail in this case)
-        $mail->isSMTP();
-        $mail->Host       = $config['MAIL_HOST'];
-        $mail->SMTPAuth   = true;
-        $mail->Username   = $config['MAIL_USERNAME'];
-        $mail->Password   = $config['MAIL_PASSWORD'];
-        $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS;
-        $mail->Port       = $config['MAIL_PORT'];
+        // Configuración del servidor SMTP (en este caso usando Gmail)
+        $mail->isSMTP(); // Indica que se usará SMTP para enviar correo
+        $mail->Host       = $config['MAIL_HOST']; // Servidor SMTP
+        $mail->SMTPAuth   = true; // Activar autenticación SMTP
+        $mail->Username   = $config['MAIL_USERNAME']; // Usuario SMTP
+        $mail->Password   = $config['MAIL_PASSWORD']; // Contraseña SMTP
+        $mail->SMTPSecure = PHPMailer::ENCRYPTION_STARTTLS; // Seguridad TLS
+        $mail->Port       = $config['MAIL_PORT']; // Puerto SMTP
 
-        // Sender
-        $mail->setFrom($config['MAIL_USERNAME'], 'Web Form');
-        $mail->addAddress($config['MAIL_USERNAME']);
+        // Configurar remitente y destinatario
+        $mail->setFrom($config['MAIL_USERNAME'], 'Web Form'); // De: dirección y nombre
+        $mail->addAddress($config['MAIL_USERNAME']); // Para: dirección a la que se enviará el correo (en este caso tu mismo correo)
 
-        // Email content
-        $mail->isHTML(true); // Set email format to HTML
-        $mail->Subject = 'Email sent from MiPruebaPHP';
+        // Configuración del contenido del correo
+        $mail->isHTML(true); // Definir que el correo será en formato HTML
+        $mail->Subject = 'Email sent from MiPruebaPHP'; // Asunto del correo
         $mail->Body    = "
             <b>From:</b> $name <br>
             <b>Email:</b> $email <br>
             <b>Title:</b> $title <br>
             <b>Message:</b><br> $message
-        ";
-        $mail->AltBody = "From: $name\nEmail: $email\nTitle: $title\nMessage: $message";
-        // Plain text alternative for non-HTML clients
+        "; // Contenido en HTML
+        $mail->AltBody = "From: $name\nEmail: $email\nTitle: $title\nMessage: $message"; 
+        // Alternativa en texto plano para clientes que no soportan HTML
 
-        // Send email
+        // Intentar enviar el correo
         if ($mail->send()) {
-            $sent = true;
+            $sent = true; // Si se envía correctamente, marcar como enviado
         } else {
-            $error .= 'Failed to send the email.';
+            $error .= 'Failed to send the email.'; // Si falla, almacenar mensaje de error
         }
     } catch (Exception $e) {
-        // Catch and store any errors
+        // Captura cualquier excepción lanzada por PHPMailer y almacena el error
         $error .= "Email could not be sent: {$mail->ErrorInfo}";
     }
 }
 
-// Load the contact form view
+// Cargar la vista del formulario de contacto
 require("./views/contactme.view.php");

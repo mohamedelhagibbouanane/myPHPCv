@@ -1,15 +1,18 @@
 <?php
+// -------------------------------------------------------
+// REDIRECT BASED ON LOGIN STATUS
+// -------------------------------------------------------
 
-//FIST START THE SESSION//
+// Iniciar sesión para acceder a las variables de sesión
 session_start();
 
-//IF THE USER HASN´T BEEN SET MAKE HIM SIGN IN 
+// Comprobar si el usuario NO ha iniciado sesión
 if (!isset($_SESSION["user"])) {
-    header("location:signUp.php");
+    // Usuario no logeado → redirigir a la página de introducción
+    header("location:intro.php");
     exit;
-
-    //IF THE USER HAS BEEN SET SHOW HIM TH CONTENT PAGE
 } else {
-    header('location:content.php');
+    // Usuario logeado → redirigir al contenido premium
+    header("location:content.php");
     exit;
 }

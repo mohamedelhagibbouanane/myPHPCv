@@ -1,29 +1,37 @@
 <?php
 
+// -------------------------------------------------------
+// CONTENT PAGE SCRIPT (PROTECTED)
+// -------------------------------------------------------
+
+// Iniciar sesión para acceder a las variables de sesión
 session_start();
+
+// Incluir script de bloqueo de IP
 require("ipblock.php");
+
+// Incluir funciones reutilizables (conexiones a BD, limpieza de inputs, etc.)
 require("./library/reusedFunctions.php");
 
-
 // -------------------------------------------------------
-// Prevent the user from viewing the page using the "Back" button
+// Evitar que el usuario vea la página usando el botón "Atrás"
 // -------------------------------------------------------
-// This forces the browser not to cache this page
-// So even if the user presses "Back", the content won't be displayed from cache
+// La función noBackProtection() evita que el navegador almacene en caché esta página
+// De esta forma, aunque el usuario presione "Atrás", no se mostrará el contenido previamente cargado
 noBackProtection();
 
 // -------------------------------------------------------
-// Check if there is an active session
+// Comprobar si hay sesión activa
 // -------------------------------------------------------
-// If the session variable "user" does not exist, it means
-// the user is not logged in, so we redirect to the login page
+// Si no existe la variable de sesión 'user', significa que el usuario no ha iniciado sesión
+// Por seguridad, se le redirige a la página de login
 if (!isset($_SESSION['user'])) {
     header("Location: index.php");
-    exit; // Always exit after header() to prevent further code execution
+    exit; // Siempre terminar la ejecución tras un header redirect
 }
 
 // -------------------------------------------------------
-// Load the protected content view
+// Cargar la vista del contenido protegido
 // -------------------------------------------------------
-// The code reaches this point only if the user is logged in
+// Solo se llega a este punto si el usuario ha iniciado sesión correctamente
 require("views/content.view.php");

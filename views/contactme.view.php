@@ -1,173 +1,227 @@
 <!DOCTYPE html>
-<!-- Declaration of the document type. It tells the browser this is an HTML5 document. -->
+<!-- Declaración de documento HTML5 -->
+
 <html lang="es">
-<!-- The root element of the HTML document with Spanish as the primary language. -->
+<!-- Elemento raíz del HTML, el idioma principal se establece en español -->
 
 <head>
     <meta charset="UTF-8">
-    <!-- Character encoding set to UTF-8 to support all types of characters. -->
+    <!-- Codificación UTF-8 para soportar todos los caracteres especiales -->
 
     <meta name="author" content="Mohamed El Hagib Bouanane">
-    <!-- Specifies the author of the web page. -->
+    <!-- Autor del documento -->
 
     <meta name="description" content="My PHP CV">
-    <!-- Provides a brief description of the webpage, used by search engines. -->
+    <!-- Descripción corta de la página, útil para SEO -->
 
     <meta name="keywords" content="PHP,HTML,JavaScript,Bootstrap,CSS">
-    <!-- Keywords for search engines to help categorize the content. -->
+    <!-- Palabras clave para motores de búsqueda -->
 
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Ensures the page is responsive and scales correctly on mobile devices. -->
+    <!-- Hace la página responsive: ajusta el ancho al dispositivo -->
 
     <!-- Bootstrap Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <!-- Loads the Bootstrap Icons library for using icons inside the page. -->
+    <!-- Librería de iconos de Bootstrap para usar dentro de inputs o botones -->
 
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <!-- Loads the Bootstrap framework for styling and responsive layout. -->
+    <!-- Framework CSS para layout y estilos. Bootstrap usa un sistema de 12 columnas responsive -->
 
-    <!-- Custom CSS -->
+    <!-- CSS personalizado -->
     <link rel="stylesheet" href="./css/style.css">
-    <!-- Loads the custom stylesheet to apply personalized styles. -->
+    <!-- Estilos propios del proyecto -->
 
     <title>Sign Up Screen</title>
-    <!-- Title of the page shown in the browser tab. -->
+    <!-- Título que aparece en la pestaña del navegador -->
 
     <link rel="icon" type="image/x-icon" href="./images/favicon.png">
-    <!-- Sets the favicon for the browser tab. -->
+    <!-- Ícono que aparece en la pestaña del navegador -->
 </head>
 
 <body class="bg-dark">
-    <!-- Body of the document starts here. 'bg-dark' applies a dark background using Bootstrap. -->
+    <!-- Cuerpo del documento -->
+    <!-- 'bg-dark': clase de Bootstrap que aplica fondo negro oscuro -->
+    <!-- Se podrían combinar otras clases como 'text-light' para texto claro -->
 
     <header>
-        <!-- Header section that contains the fixed navbar. -->
-        <nav class="navbar navbar-expand-lg navbar-dark fs-5 fixed-top">
-            <!-- Navbar component from Bootstrap. It is fixed at the top, expands on large screens, dark theme, and font-size 5. -->
+        <!-- Sección de cabecera -->
+        <nav class="navbar navbar-expand-lg navbar-dark fs-6 fixed-top">
+            <!-- Componente navbar de Bootstrap -->
+            <!-- 'navbar-expand-lg': la navbar se expande horizontalmente en pantallas grandes -->
+            <!-- 'navbar-dark': textos y enlaces claros sobre fondo oscuro -->
+            <!-- 'fs-5': tamaño de fuente 5 de Bootstrap -->
+            <!-- 'fixed-top': navbar fija en la parte superior, siempre visible al hacer scroll -->
+
             <div class="container-fluid">
-                <!-- Full-width container to hold the navbar content. -->
-                <a class="navbar-brand fs-5" href="content.php#home">Home</a>
-                <!-- Brand link pointing to the home section. -->
+                <!-- Contenedor full width de Bootstrap -->
+
+                <a class="navbar-brand fs-6" href="content.php#home">Inicio</a>
+                <!-- Enlace que funciona como "marca" o logo -->
+                <!-- 'navbar-brand': estilo de Bootstrap para marca -->
+                <!-- 'fs-5': tamaño de fuente -->
 
                 <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-                    <!-- Button used on small screens to toggle the navigation menu. -->
                     <span class="navbar-toggler-icon"></span>
                 </button>
+                <!-- Botón de colapso en dispositivos pequeños -->
+                <!-- 'navbar-toggler': estilo de botón toggle -->
+                <!-- 'data-bs-toggle="collapse"': indica que colapsa/expande contenido -->
+                <!-- 'data-bs-target="#navbarSupportedContent"': objetivo a colapsar -->
 
                 <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                    <!-- Collapsible content that holds the links, toggled by the button above. -->
+                    <!-- Contenido que colapsa en pantallas pequeñas -->
                     <ul class="navbar-nav me-auto mb-2 mb-lg-0">
-                        <!-- List of navigation links aligned to the left (margin end auto). -->
-                        <li class="nav-item">
-                            <a class="nav-link active" aria-current="page" href="content.php#about">About me</a>
-                            <!-- Link to the About Me section. 'active' marks it visually as selected. -->
-                        </li>
+                        <!-- Lista de enlaces de navegación -->
+                        <!-- 'me-auto': margen a la derecha automático, empuja elementos hacia la izquierda -->
+                        <!-- 'mb-2': margen inferior para pantallas pequeñas -->
+                        <!-- 'mb-lg-0': sin margen inferior en pantallas grandes -->
+                        <?php if (!isset($_SESSION['user'])): ?>
+                            <li class="nav-item">
+                                <a class="nav-link active" aria-current="page" href="content.php#about">Sobre mi</a>
+                                <!-- Link a sección About me -->
+                                <!-- 'nav-link': estilo de enlace de navbar -->
+                                <!-- 'active': marca visual de sección actual -->
+                            </li>
+                        <?php endif; ?>
+                        <?php if (isset($_SESSION['user'])): ?>
+                            <!-- Contenido solo visible si hay usuario logueado -->
 
-                        <li class="nav-item dropdown">
-                            <!-- Dropdown menu for Projects section. -->
-                            <a class="nav-link dropdown-toggle" href="#projects" role="button" data-bs-toggle="dropdown" aria-expanded="false">Projects</a>
-                            <ul class="dropdown-menu">
-                                <!-- Dropdown menu items linking to different project sections. -->
-                                <li><a class="dropdown-item" href="content.php#cv">The most important (Pure PHP)</a></li>
-                                <li><a class="dropdown-item" href="content.php#who">Who is Who (Java Swing)</a></li>
-                                <li><a class="dropdown-item" href="content.php#wordle">Wordle (Java Version)</a></li>
-                                <li><a class="dropdown-item" href="content.php#iaido">My iaido shop</a></li>
-                            </ul>
-                        </li>
+                            <li class="nav-item dropdown">
+                                <!-- Dropdown menu de Projects -->
+                                <a class="nav-link dropdown-toggle" href="#projects" role="button" data-bs-toggle="dropdown" aria-expanded="false">proyectos</a>
+                                <!-- 'dropdown-toggle': indica que este link despliega un dropdown -->
+                                <!-- 'data-bs-toggle="dropdown"': habilita dropdown de Bootstrap -->
+                                <ul class="dropdown-menu">
+                                    <!-- Menú desplegable -->
+                                    <li><a class="dropdown-item" href="content.php#cv">Mi Cv(PHP)</a></li>
+                                    <!-- 'dropdown-item': estilo de enlace dentro del dropdown -->
+                                    <li><a class="dropdown-item" href="content.php#who">¿Quien es quien? (Java Swing)</a></li>
+                                    <li><a class="dropdown-item" href="content.php#wordle">Wordle (Java Version)</a></li>
+                                    <li><a class="dropdown-item" href="content.php#iaido">Mi tienda de Iaido</a></li>
+                                </ul>
+                            </li>
 
-                        <li class="nav-item dropdown">
-                            <!-- Dropdown menu for downloadable documents. -->
-                            <a class="nav-link dropdown-toggle" href="#projects" role="button" data-bs-toggle="dropdown" aria-expanded="false">Downloadable Documents</a>
-                            <ul class="dropdown-menu">
-                                <li><a class="dropdown-item" href="content.php#cvpdf1">Lineal CV</a></li>
-                                <li><a class="dropdown-item" href="content.php#cvpdf2">CV with image</a></li>
-                            </ul>
+                            <li class="nav-item dropdown">
+                                <!-- Dropdown de documentos descargables -->
+                                <a class="nav-link dropdown-toggle" href="#projects" role="button" data-bs-toggle="dropdown" aria-expanded="false">Documentos</a>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="content.php#cvpdf1">CV Lineal</a></li>
+                                    <li><a class="dropdown-item" href="content.php#cvpdf2">CV Con imagen</a></li>
+                                </ul>
+                            </li>
+                               <li class="nav-item">
+                            <a class="nav-link active" aria-current="page" href="content.php#galery">Mi Galería</a>
                         </li>
                     </ul>
+                <?php endif; ?>
 
-                    <ul class="navbar-nav ms-auto">
-                        <!-- Right-aligned menu items using margin start auto. -->
+                <ul class="navbar-nav ms-auto">
+                    <!-- Menú a la derecha -->
+                    <!-- 'ms-auto': margen izquierdo automático para empujar elementos a la derecha -->
+
+                    <?php if ((isset($_SESSION['user'])) && (isset($_SESSION['rol']) && ($_SESSION['rol'] == 'ADMIN'))): ?>
                         <li class="nav-item">
-                            <a class="nav-link active" href="./logout.php"><i class="bi bi-box-arrow-right me-1"></i>Logout</a>
-                            <!-- Logout link with an icon from Bootstrap Icons. -->
+                            <a class="nav-link" href="./admin.php"><i class="bi bi-gear me-1"></i>Panel de administrador</a>
+                            <!-- Link al panel admin, solo para ADMIN -->
+                            <!-- 'me-1': margen a la derecha del icono -->
                         </li>
-                    </ul>
+                    <?php endif; ?>
+
+                    <li class="nav-item">
+                        <?php if (isset($_SESSION['user'])): ?>
+                            <a class="nav-link active" href="./logout.php"><i class="bi bi-box-arrow-right me-1"></i>Cerrar Sessión</a>
+                            <!-- Link de logout con icono de Bootstrap -->
+                        <?php endif; ?>
+                    </li>
+                </ul>
                 </div>
             </div>
         </nav>
     </header>
 
     <div style="padding-top: 70px;"></div>
-    <!-- Spacer to prevent the fixed navbar from overlapping the content below. -->
+    <!-- Espaciador para que la navbar fija no tape el contenido -->
 
     <div class="container form-frame">
-        <!-- Main container for the contact form. -->
+        <!-- Contenedor principal del formulario -->
         <div class="d-flex justify-content-center flex-column align-items-center">
-            <!-- Flexbox to center the title and subtitle vertically and horizontally. -->
-            <h1 class="text-center color">Contact Form</h1>
-            <!-- Main heading of the form. -->
-            <h5 class="text-center text-light">Please complete the form below</h5>
-            <!-- Subtitle giving instructions to the user. -->
+            <!-- Flexbox para centrar contenido horizontal y verticalmente -->
+            <h1 class="text-center color">Formulario de Contacto</h1>
+            <!-- Título del formulario centrado -->
+            <h5 class="text-center text-light">Por favor complete los campos</h5>
+            <!-- Subtítulo centrado y con texto claro -->
         </div>
 
         <form action="<?php echo htmlspecialchars($_SERVER["PHP_SELF"]); ?>" class="my-5 text-light needs-validation" novalidate method="POST">
-            <!-- Form element that submits to the same page. 'needs-validation' is used by Bootstrap for client-side validation. 'novalidate' disables native HTML validation. -->
+            <!-- Formulario que se envía a sí mismo -->
+            <!-- 'my-5': margen vertical Bootstrap -->
+            <!-- 'text-light': texto claro sobre fondo oscuro -->
+            <!-- 'needs-validation': habilita validación de Bootstrap -->
+            <!-- 'novalidate': desactiva validación nativa del navegador -->
 
+            <!-- Campo Full Name -->
             <div class="row justify-content-center mb-3">
-                <!-- Row to center the input field for Full Name. -->
                 <div class="col-10 col-sm-8 col-md-6 col-lg-4">
-                    <!-- Column responsive widths for different screen sizes. -->
                     <div class="input-group has-validation">
-                        <!-- Input group wrapper to attach icons and validation feedback. -->
+                        <!-- 'input-group': agrupa icono y input -->
                         <span class="input-group-text"><i class="bi bi-person"></i></span>
-                        <!-- Icon inside input group. -->
-                        <input type="text" class="form-control" id="fullname" placeholder="Full Name" required name="fullname" value="<?php echo$_SESSION['fullname'];?>">
-                        <!-- Text input for user's full name. 'required' ensures field must be filled. -->
-                        <div class="invalid-feedback">Please enter your full name.</div>
-                        <!-- Message shown if validation fails. -->
+                        <!-- Icono dentro del input -->
+                        <input type="text" class="form-control" id="fullname" placeholder="Ingrese su nombre completo " name="fullname" value="<?php if (isset($_SESSION['user'])) {
+                                                                                                                                                    echo $_SESSION['fullname'];
+                                                                                                                                                } ?>">
+                        <!-- Input obligatorio -->
+                        <div class="invalid-feedback">El nombre completo es un campo obligatorio</div>
+                        <!-- Mensaje de error de Bootstrap -->
                     </div>
                 </div>
             </div>
 
+            <!-- Campo Email -->
             <div class="row justify-content-center mb-3">
-                <!-- Email field with same structure as Full Name. -->
                 <div class="col-10 col-sm-8 col-md-6 col-lg-4">
                     <div class="input-group has-validation">
-                        <span class="input-group-text">
-                            <i class="bi bi-envelope-at"></i>
-                        </span>
-                        <input type="email" class="form-control" id="email" placeholder="email" required name="email" value="<?php echo$_SESSION['email'];?>">
-                        <div class="invalid-feedback">Please enter your mail.</div>
+                        <span class="input-group-text"><i class="bi bi-envelope-at"></i></span>
+                        <input type="email" class="form-control" id="email" placeholder="Ingrese su coorreo electrónico" required name="email" value="<?php if (isset($_SESSION['user'])) {
+                                                                                                                                                            echo $_SESSION['email'];
+                                                                                                                                                        } ?>">
+                        <div class="invalid-feedback">El correo electrónico es campo obligatorio.</div>
                     </div>
                 </div>
             </div>
 
+            <!-- Campo Title -->
             <div class="row justify-content-center mb-3">
-                <!-- Title input field for the message. -->
                 <div class="col-10 col-sm-8 col-md-6 col-lg-4">
                     <div class="input-group has-validation">
-                        <span class="input-group-text">
-                            <i class="bi bi-chat-left"></i>
-                        </span>
-                        <input type="text" class="form-control" id="title" placeholder="title" required name="title" value="<?php if(!$sent&&isset($message))echo$message;?>">
-                        <div class="invalid-feedback">Please enter message title.</div>
+                        <span class="input-group-text"><i class="bi bi-chat-left"></i></span>
+                        <input type="text" class="form-control" id="title" placeholder="Ingrese el asunto" required name="title" value="<?php if (!$sent && isset($title)) {
+                                                                                                                                            echo $title;
+                                                                                                                                        } ?>">
+                        <div class="invalid-feedback">El asunto es campo obligatorio</div>
                     </div>
                 </div>
             </div>
 
+            <!-- Campo Message -->
             <div class="row justify-content-center mb-3">
-                <!-- Message textarea field with floating label. -->
                 <div class="col-10 col-sm-8 col-md-6 col-lg-4">
                     <div class="form-floating">
-                        <textarea class="form-control" placeholder="Leave a comment here" id="message" style="height:100px" required name="message"></textarea>
-                        <div class="invalid-feedback">Please leave a comment.</div>
+                        <textarea class="form-control" placeholder="Deje su mensaje" id="message" style="height:100px" required name="message">
+                              <?php
+                                // Si el formulario no ha sido enviado, muestra el mensaje previamente ingresado
+                                if (!$sent && isset($message)) {
+                                    echo htmlspecialchars($message, ENT_QUOTES, 'UTF-8');
+                                }
+                                ?>
+                        </textarea>
+                        <div class="invalid-feedback">El mensaje es campo obligatorio</div>
                     </div>
                 </div>
             </div>
 
+            <!-- Mensajes de error o éxito -->
             <div class="row justify-content-center mb-3">
-                <!-- Row for error or success messages. -->
                 <div class="col-10 col-sm-8 col-md-6 col-lg-4">
                     <?php if (!empty($error)): ?>
                         <div class="alert alert-danger" role="alert">
@@ -181,21 +235,22 @@
                 </div>
             </div>
 
+            <!-- Botón Submit -->
             <div class="row justify-content-center">
-                <!-- Row containing the submit button. -->
                 <div class="col-10 col-sm-8 col-md-6 col-lg-4">
                     <button class="btn btn-primary w-100" type="submit" name="submit">Submit</button>
-                    <!-- Submit button that spans the full width of the column. -->
+                    <!-- 'btn btn-primary': botón azul estilo Bootstrap -->
+                    <!-- 'w-100': ocupa todo el ancho del contenedor -->
                 </div>
             </div>
         </form>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    <!-- Bootstrap JavaScript bundle for interactive components like dropdowns and navbar toggler. -->
+    <!-- Script de Bootstrap con Popper.js incluido para dropdowns, tooltips y colapsables -->
 
     <script src="./js/validate.js"></script>
-    <!-- Custom JavaScript for form validation. -->
+    <!-- Script personalizado para validación de formulario -->
 </body>
 
 </html>
